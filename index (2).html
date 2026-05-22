@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raha ya Pwani – Taste the Coast</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean-deep: #0a3d5c;
+    --ocean-mid: #1a6b8a;
+    --ocean-light: #4fa8c5;
+    --sunset-orange: #e8722a;
+    --sunset-red: #c94b2a;
+    --sand: #f5e6c8;
+    --sand-dark: #e8d5a3;
+    --coconut: #3d2b1a;
+    --gold: #c9922a;
+    --cream: #fdf6e8;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', serif;
+    background: var(--cream);
+    color: var(--coconut);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(to bottom, rgba(10,30,50,0.55) 0%, rgba(10,61,92,0.3) 50%, rgba(232,114,42,0.25) 100%),
+      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%23fdf6e8' d='M0,80 C360,120 1080,0 1440,80 L1440,120 L0,120 Z'/%3E%3C/svg%3E") bottom/cover;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(10,30,50,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,146,42,0.3);
+  }
+
+  .nav-brand {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--sand);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--sand-dark);
+    text-decoration: none;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero-content { position: relative; z-index: 2; animation: fadeUp 1.2s ease both; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,146,42,0.2);
+    border: 1px solid var(--gold);
+    color: var(--sand);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    color: var(--white);
+    line-height: 1;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--sand-dark);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-location {
+    color: rgba(245,230,200,0.75);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-location::before { content: '📍 '; }
+
+  .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn {
+    padding: 0.8rem 2rem;
+    border-radius: 3px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--sunset-orange);
+    color: white;
+    border: 2px solid var(--sunset-orange);
+  }
+  .btn-primary:hover { background: var(--sunset-red); border-color: var(--sunset-red); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--sand);
+    border: 2px solid rgba(245,230,200,0.5);
+  }
+  .btn-outline:hover { border-color: var(--sand); background: rgba(245,230,200,0.1); transform: translateY(-2px); }
+
+  /* ===== ABOUT ===== */
+  .about {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ocean-mid);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--ocean-deep);
+    margin-bottom: 1.5rem;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+  .divider-icon { color: var(--gold); font-size: 1.2rem; }
+
+  .about p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: #5a4030;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .about-features {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .feature {
+    text-align: center;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .feature-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .feature h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ocean-deep);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== MENU ===== */
+  .menu-section {
+    background:
+      linear-gradient(135deg, var(--ocean-deep) 0%, #0e4f70 50%, var(--ocean-mid) 100%);
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 100px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100'%3E%3Cpath fill='%23fdf6e8' d='M0,50 C360,100 1080,0 1440,50 L1440,0 L0,0 Z'/%3E%3C/svg%3E") top/cover;
+  }
+
+  .menu-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100'%3E%3Cpath fill='%23fdf6e8' d='M0,50 C360,0 1080,100 1440,50 L1440,100 L0,100 Z'/%3E%3C/svg%3E") bottom/cover;
+  }
+
+  .menu-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+
+  .menu-header { text-align: center; margin-bottom: 4rem; }
+  .menu-header .section-label { color: var(--sand-dark); }
+  .menu-header .section-title { color: var(--sand); }
+
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 0.6rem 1.5rem;
+    border: 1.5px solid rgba(245,230,200,0.3);
+    background: transparent;
+    color: var(--sand-dark);
+    border-radius: 2rem;
+    cursor: pointer;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    transition: all 0.3s;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--sunset-orange);
+    border-color: var(--sunset-orange);
+    color: white;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .menu-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(245,230,200,0.15);
+    border-radius: 8px;
+    padding: 1.5rem;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s, background 0.3s;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.12);
+  }
+
+  .menu-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.4rem;
+  }
+
+  .dish-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--sand);
+    flex: 1;
+    padding-right: 1rem;
+  }
+
+  .dish-price {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .dish-desc {
+    font-size: 0.9rem;
+    color: rgba(245,230,200,0.6);
+    line-height: 1.5;
+  }
+
+  .category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--sand);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    justify-content: center;
+  }
+
+  .category-title::before, .category-title::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    max-width: 80px;
+    background: rgba(201,146,42,0.5);
+  }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+
+  /* ===== CONTACT ===== */
+  .contact {
+    padding: 6rem 2rem;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .contact-cards {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-card {
+    background: white;
+    border: 1px solid var(--sand-dark);
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 4px 20px rgba(10,61,92,0.08);
+    transition: transform 0.3s;
+    min-width: 200px;
+  }
+  .contact-card:hover { transform: translateY(-4px); }
+
+  .contact-card-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ocean-mid);
+    margin-bottom: 0.5rem;
+  }
+  .contact-card p { font-size: 1.1rem; color: var(--coconut); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ocean-deep);
+    color: rgba(245,230,200,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer .footer-brand {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--sand);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ===== WAVE DECORATION ===== */
+  .waves-decoration {
+    position: absolute;
+    bottom: 5px;
+    left: 0; right: 0;
+    opacity: 0.15;
+    font-size: 3rem;
+    letter-spacing: -0.3em;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: slideWave 12s linear infinite;
+  }
+
+  @keyframes slideWave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .about-features { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">Raha ya Pwani</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Est. in Rwaka · Taste the Coast</div>
+    <h1>Raha ya Pwani</h1>
+    <p class="hero-tagline">— Taste the Coast —</p>
+    <p class="hero-location">Rwaka, Nairobi</p>
+    <div class="cta-group">
+      <a href="#menu" class="btn btn-primary">View Our Menu</a>
+      <a href="#contact" class="btn btn-outline">Find Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <p class="section-label">Our Story</p>
+  <h2 class="section-title">A Taste of the Kenyan Coast</h2>
+  <div class="divider"><span class="divider-icon">🌊</span></div>
+  <p>
+    At Raha ya Pwani, we bring the warmth of the Swahili Coast straight to Rwaka. 
+    From fragrant biryanis to crispy viazi karai, every dish is crafted with coastal 
+    love — bold spices, fresh ingredients, and recipes passed down through generations. 
+    Come as you are; leave as family.
+  </p>
+  <div class="about-features">
+    <div class="feature">
+      <div class="feature-icon">🍛</div>
+      <h3>Coastal Cuisine</h3>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🌴</div>
+      <h3>Authentic Spices</h3>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🥥</div>
+      <h3>Coconut Classics</h3>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🤝</div>
+      <h3>Community Vibes</h3>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <div class="menu-header">
+      <p class="section-label">What We Serve</p>
+      <h2 class="section-title">Our Menu</h2>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="showTab('mains', this)">Main Dishes</button>
+      <button class="tab-btn" onclick="showTab('snacks', this)">Snacks</button>
+      <button class="tab-btn" onclick="showTab('extras', this)">Extras</button>
+      <button class="tab-btn" onclick="showTab('accompaniments', this)">Accompaniments</button>
+      <button class="tab-btn" onclick="showTab('drinks', this)">Cold Corner</button>
+    </div>
+
+    <!-- MAINS -->
+    <div id="tab-mains" class="menu-panel active">
+      <div class="category-title">🍽 Main Dishes <span style="font-style:italic;font-size:0.85rem;color:rgba(245,230,200,0.5)">(Vyaku Vikuu)</span></div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Samaki wa Nazi</span><span class="dish-price">KSh 400</span></div>
+          <p class="dish-desc">Fish cooked in rich coconut milk with coastal spices — a Swahili classic.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Samaki wa Kupaka</span><span class="dish-price">KSh 450</span></div>
+          <p class="dish-desc">Grilled fish marinated in aromatic coconut & spice paste.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Chicken Biryani</span><span class="dish-price">KSh 350</span></div>
+          <p class="dish-desc">Fragrant long-grain rice layered with tender chicken and whole spices.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Mutton Biryani</span><span class="dish-price">KSh 400</span></div>
+          <p class="dish-desc">Slow-cooked mutton with saffron-kissed basmati rice.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Beef Pilau</span><span class="dish-price">KSh 250</span></div>
+          <p class="dish-desc">Classic Kenyan pilau with tender beef, cardamom, and cinnamon.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Maharagwe / Mbaazi</span><span class="dish-price">KSh 120</span></div>
+          <p class="dish-desc">Hearty beans or pigeon peas cooked in coconut cream.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Pwani Chicken Curry</span><span class="dish-price">KSh 300</span></div>
+          <p class="dish-desc">Coastal-style chicken curry with turmeric, ginger, and fresh tomatoes.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Goat Dry Fry</span><span class="dish-price">KSh 300</span></div>
+          <p class="dish-desc">Succulent goat meat dry-fried with onions, peppers, and spices.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Beef Stew</span><span class="dish-price">KSh 250</span></div>
+          <p class="dish-desc">Slow-simmered beef in a rich tomato and onion gravy.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div id="tab-snacks" class="menu-panel">
+      <div class="category-title">🥟 Snacks</div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Viazi Karai <span style="font-size:0.8rem;opacity:0.7">(1 pc)</span></span><span class="dish-price">KSh 20</span></div>
+          <p class="dish-desc">Crispy battered potato fritters — the ultimate coastal street snack.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Mahamri <span style="font-size:0.8rem;opacity:0.7">(5 pcs)</span></span><span class="dish-price">KSh 100</span></div>
+          <p class="dish-desc">Sweet coconut doughnuts with a hint of cardamom.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Kaimati <span style="font-size:0.8rem;opacity:0.7">(6 pcs)</span></span><span class="dish-price">KSh 100</span></div>
+          <p class="dish-desc">Deep-fried dough balls drizzled with cardamom syrup.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Samosa</span><span class="dish-price">KSh 70</span></div>
+          <p class="dish-desc">Golden pastry triangles stuffed with spiced meat or vegetables.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Kebab / Katlesi</span><span class="dish-price">KSh 80</span></div>
+          <p class="dish-desc">Spiced minced meat skewers or pan-fried cutlets.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Sausage</span><span class="dish-price">KSh 60</span></div>
+          <p class="dish-desc">Grilled beef sausage, served hot.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTRAS -->
+    <div id="tab-extras" class="menu-panel">
+      <div class="category-title">✨ Extras</div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Maaru Bhajia</span><span class="dish-price">KSh 150</span></div>
+          <p class="dish-desc">Spiced taro fritters — crispy outside, soft inside.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Chips</span><span class="dish-price">KSh 120</span></div>
+          <p class="dish-desc">Freshly fried golden potato chips.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Chips Masala</span><span class="dish-price">KSh 150</span></div>
+          <p class="dish-desc">Chips tossed in aromatic masala spices.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Chicken Wings</span><span class="dish-price">KSh 300</span></div>
+          <p class="dish-desc">Crispy fried chicken wings seasoned with coastal spices.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Fish Fingers</span><span class="dish-price">KSh 300</span></div>
+          <p class="dish-desc">Light, crispy-battered fish strips served fresh.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOMPANIMENTS -->
+    <div id="tab-accompaniments" class="menu-panel">
+      <div class="category-title">🍚 Accompaniments</div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Chapati</span><span class="dish-price">KSh 40</span></div>
+          <p class="dish-desc">Soft, layered whole-wheat flatbread.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Coconut Rice</span><span class="dish-price">KSh 100</span></div>
+          <p class="dish-desc">Fragrant rice steamed in coconut milk — the coastal way.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Plain Rice</span><span class="dish-price">KSh 100</span></div>
+          <p class="dish-desc">Fluffy steamed white rice.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLD CORNER -->
+    <div id="tab-drinks" class="menu-panel">
+      <div class="category-title">🧊 Cold Corner</div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Hibiscus Juice</span><span class="dish-price">KSh 120</span></div>
+          <p class="dish-desc">Chilled hibiscus flower infusion — sweet, tart, and refreshing.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Tamarind Juice</span><span class="dish-price">KSh 120</span></div>
+          <p class="dish-desc">Traditional tamarind drink, sweet and tangy.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Smoothie</span><span class="dish-price">KSh 200</span></div>
+          <p class="dish-desc">Freshly blended seasonal fruit smoothie.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Soda</span><span class="dish-price">KSh 100</span></div>
+          <p class="dish-desc">Chilled assorted sodas.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-header"><span class="dish-name">Water <span style="font-size:0.8rem;opacity:0.7">(1 ltr)</span></span><span class="dish-price">KSh 100</span></div>
+          <p class="dish-desc">Still mineral water, 1 litre bottle.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label">Find Us</p>
+  <h2 class="section-title">Visit Raha ya Pwani</h2>
+  <div class="divider"><span class="divider-icon">🌴</span></div>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="contact-card-icon">📍</div>
+      <h3>Location</h3>
+      <p>Rwaka, Nairobi</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">📞</div>
+      <h3>Phone</h3>
+      <p>+254 758 967273</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">📸</div>
+      <h3>Instagram</h3>
+      <p>@Raha Ya Pwani</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">🕐</div>
+      <h3>Hours</h3>
+      <p>Daily · 8AM – 10PM</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Raha ya Pwani</span>
+  <p>Taste the Coast · Rwaka, Nairobi</p>
+  <p style="margin-top:0.5rem;font-size:0.8rem;opacity:0.5">© 2026 Raha ya Pwani. All rights reserved.</p>
+</footer>
+
+<script>
+  function showTab(name, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Staggered card animation on tab switch
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.menu-panel.active .menu-card').forEach((card, i) => {
+          card.style.animationDelay = `${i * 0.07}s`;
+          card.style.animation = 'none';
+          void card.offsetWidth;
+          card.style.animation = 'fadeUp 0.5s ease both';
+        });
+      }, 10);
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.opacity = '1';
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.about-features .feature, .contact-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
